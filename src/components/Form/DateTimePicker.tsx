@@ -176,7 +176,7 @@ export function DateTimePicker<
           <Button
             id={inputId}
             type="button"
-            variant="outline"
+            variant="ghost"
             disabled={effectiveDisabled}
             aria-invalid={hasError}
             aria-describedby={

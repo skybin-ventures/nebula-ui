@@ -10,7 +10,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../../primitives/select";
-
 export type DayPeriod = "AM" | "PM";
 
 export interface TimePickerProps {
@@ -86,7 +85,7 @@ export function TimePicker({
           }}
           disabled={disabled}
         >
-          <SelectTrigger aria-label="Hour" className="h-8 w-[4.5rem] text-xs">
+          <SelectTrigger aria-label="Hour" className="h-8 w-[4.5rem] rounded-md border border-input bg-background px-2 text-sm font-medium text-foreground shadow-sm">
             <SelectValue placeholder="HH" />
           </SelectTrigger>
           <SelectContent>
@@ -107,7 +106,7 @@ export function TimePicker({
           }}
           disabled={disabled}
         >
-          <SelectTrigger aria-label="Minute" className="h-8 w-[4.5rem] text-xs">
+          <SelectTrigger aria-label="Minute" className="h-8 w-[4.5rem] rounded-md border border-input bg-background px-2 text-sm font-medium text-foreground shadow-sm">
             <SelectValue placeholder="MM" />
           </SelectTrigger>
           <SelectContent>
@@ -126,7 +125,7 @@ export function TimePicker({
           }}
           disabled={disabled}
         >
-          <SelectTrigger aria-label="AM or PM" className="h-8 w-[4.75rem] text-xs">
+          <SelectTrigger aria-label="AM or PM" className="h-8 w-[4.75rem] rounded-md border border-input bg-background px-2 text-sm font-medium text-foreground shadow-sm">
             <SelectValue placeholder="AM" />
           </SelectTrigger>
           <SelectContent>
