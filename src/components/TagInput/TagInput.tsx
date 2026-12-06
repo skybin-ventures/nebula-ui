@@ -65,7 +65,7 @@ export function TagInput({
     <div
       className={cn(
         "flex min-h-10 w-full flex-wrap items-center gap-1 rounded-md border border-input bg-card px-2 py-1.5",
-        "focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2",
+        "focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-0",
         isDisabled && "cursor-not-allowed bg-muted opacity-100",
         aria["aria-invalid"] && "border-destructive",
         className

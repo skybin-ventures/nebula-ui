@@ -2,7 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
-## [1.0.9] - 2026-01-20
+## [1.0.9] - 2026-12-06
+
+### Fixed
+- Bordered text fields no longer leave a gap between the border and focus ring: `TextBox` / `Input`, `Textarea`, `Select` trigger, `SearchInput`, `TagInput`, and `PhoneInput` use `ring-offset-0` instead of `ring-offset-2`
 
 ### Added
 - `Tour`, `TourTrigger`, and `startTour` under `src/components/Tour/` — first-party product tour primitive with spotlight overlay, positioned popover, progress indicator, keyboard navigation (Escape to skip, Tab trap), and focus restoration

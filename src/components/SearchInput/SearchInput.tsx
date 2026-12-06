@@ -52,7 +52,7 @@ export function SearchInput({
     <div
       className={cn(
         "relative flex h-10 w-full items-center rounded-md border border-input bg-card",
-        "focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2",
+        "focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-0",
         disabled && "bg-muted opacity-100",
         className
       )}
