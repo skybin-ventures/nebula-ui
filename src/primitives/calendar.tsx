@@ -12,24 +12,40 @@ function Calendar({ className, classNames, showOutsideDays = true, ...props }: C
       showOutsideDays={showOutsideDays}
       className={cn("p-3", className)}
       classNames={{
-        months: "flex flex-col sm:flex-row space-y-4 sm:space-x-4 sm:space-y-0",
+        root: cn("w-fit"),
+        months: "flex flex-col sm:flex-row gap-4",
         month: "space-y-4",
-        month_caption: "flex justify-center pt-1 relative items-center",
-        caption_label: "text-sm font-medium",
-        nav: "space-x-1 flex items-center",
-        button_previous: cn(buttonVariants({ variant: "outline" }), "absolute left-1 h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100"),
-        button_next: cn(buttonVariants({ variant: "outline" }), "absolute right-1 h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100"),
-        month_grid: "w-full border-collapse space-y-1",
-        weekdays: "flex",
-        weekday: "text-muted-foreground rounded-md w-9 font-normal text-[0.8rem]",
-        week: "flex w-full mt-2",
-        day: "h-9 w-9 text-center text-sm p-0 relative [&:has([aria-selected].day-range-end)]:rounded-r-md [&:has([aria-selected].outside)]:bg-accent/50 [&:has([aria-selected])]:bg-accent first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md focus-within:relative focus-within:z-20",
-        day_button: cn(buttonVariants({ variant: "ghost" }), "h-9 w-9 p-0 font-normal aria-selected:opacity-100"),
+        month_caption: "flex items-center justify-between px-1",
+        caption_label: "hidden",
+        dropdowns: "flex items-center gap-2",
+        dropdown: cn(
+          "h-8 rounded-md border border-input bg-background px-2 text-sm font-medium text-foreground shadow-sm",
+          "focus:outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer"
+        ),
+        dropdown_root: "relative",
+        nav: "flex items-center gap-0",
+        button_previous: cn(
+          buttonVariants({ variant: "ghost" }),
+          "absolute left-1 top-2 h-8 w-8 rounded-full p-0 opacity-70 hover:opacity-100 hover:bg-accent"
+        ),
+        button_next: cn(
+          buttonVariants({ variant: "ghost" }),
+          "absolute right-1 top-2 h-8 w-8 rounded-full p-0 opacity-70 hover:opacity-100 hover:bg-accent"
+        ),
+        month_grid: "w-full border-collapse",
+        weekdays: "flex w-full",
+        weekday: "text-muted-foreground w-9 font-normal text-xs",
+        week: "flex w-full mt-1",
+        day: "h-9 w-9 text-center text-sm p-0 relative rounded-md",
+        day_button: cn(
+          buttonVariants({ variant: "ghost" }),
+          "h-9 w-9 rounded-full p-0 font-normal aria-selected:bg-primary aria-selected:text-primary-foreground aria-selected:opacity-100 hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
+        ),
         range_end: "day-range-end",
-        selected: "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground focus:bg-primary focus:text-primary-foreground",
-        today: "bg-accent text-accent-foreground",
-        outside: "day-outside text-muted-foreground opacity-50 aria-selected:bg-accent/50 aria-selected:text-muted-foreground aria-selected:opacity-30",
-        disabled: "text-muted-foreground opacity-50",
+        selected: "",
+        today: "font-semibold",
+        outside: "text-muted-foreground/50 aria-selected:bg-accent/50 aria-selected:text-muted-foreground aria-selected:opacity-50",
+        disabled: "text-muted-foreground/50",
         range_middle: "aria-selected:bg-accent aria-selected:text-accent-foreground",
         hidden: "invisible",
         ...classNames,
