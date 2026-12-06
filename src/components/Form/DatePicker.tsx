@@ -63,6 +63,8 @@ export interface DatePickerProps<
   fullWidth?: boolean;
   placeholder?: string;
   disabled?: boolean;
+  /** Predicate to disable specific dates. Return true to disable a date. */
+  disabledDate?: (date: Date) => boolean;
   className?: string;
   id?: string;
   control?: FormControl<TFieldValues>;
@@ -90,6 +92,7 @@ export function DatePicker<
   fullWidth = true,
   placeholder = "Pick a date",
   disabled,
+  disabledDate,
   className,
   id: providedId,
   control: externalControl,
@@ -164,7 +167,7 @@ export function DatePicker<
           <Button
             id={inputId}
             type="button"
-            variant="outline"
+            variant="ghost"
             disabled={effectiveDisabled}
             aria-invalid={hasError}
             aria-describedby={
@@ -189,6 +192,7 @@ export function DatePicker<
             mode="single"
             locale={locale}
             selected={selectedDate}
+            disabled={effectiveDisabled ? true : disabledDate}
             onSelect={(date) => {
               field.onChange(date ? startOfDay(date) : "");
               setOpen(false);

@@ -2,7 +2,7 @@
 
 import { useContext, useLayoutEffect, useId, useState } from "react";
 import type { ReactNode } from "react";
-import { format, startOfDay } from "date-fns";
+import { format, setHours, setMinutes, startOfDay } from "date-fns";
 import { enUS, type Locale } from "date-fns/locale";
 import { CalendarIcon, Clock } from "lucide-react";
 import { useController, useFormContext as useRHFFormContext, type FieldPath, type FieldValues } from "react-hook-form";
@@ -53,6 +53,10 @@ export interface DateTimePickerProps<
   fullWidth?: boolean;
   placeholder?: string;
   disabled?: boolean;
+  /** Predicate to disable specific dates. Return true to disable a date. */
+  disabledDate?: (date: Date) => boolean;
+  /** Default time string (e.g. "09:30", "14:00") applied when a date is picked without time. */
+  defaultTime?: string;
   className?: string;
   id?: string;
   control?: FormControl<TFieldValues>;
@@ -67,6 +71,16 @@ export interface DateTimePickerProps<
 
 function isSelectEventTarget(target: EventTarget | null): boolean {
   return target instanceof Element && Boolean(target.closest("[data-radix-select-content]"));
+}
+
+function parseDefaultTime(defaultTime?: string): { hours: number; minutes: number } | undefined {
+  if (!defaultTime) return undefined;
+  const match = defaultTime.match(/^(\d{1,2}):(\d{2})$/);
+  if (!match) return undefined;
+  const hours = Number(match[1]);
+  const minutes = Number(match[2]);
+  if (hours < 0 || hours > 23 || minutes < 0 || minutes > 59) return undefined;
+  return { hours, minutes };
 }
 
 export function DateTimePicker<
@@ -85,6 +99,8 @@ export function DateTimePicker<
   fullWidth = true,
   placeholder = "Pick a date",
   disabled,
+  disabledDate,
+  defaultTime,
   className,
   id: providedId,
   control: externalControl,
@@ -220,6 +236,7 @@ export function DateTimePicker<
             mode="single"
             locale={locale}
             selected={selectedDate}
+            disabled={effectiveDisabled ? true : disabledDate}
             onSelect={(date) => {
               if (!date) {
                 field.onChange("");
@@ -232,7 +249,14 @@ export function DateTimePicker<
                 return;
               }
 
-              field.onChange(startOfDay(date));
+              const parsedTime = parseDefaultTime(defaultTime);
+              if (parsedTime && !timeSet) {
+                field.onChange(
+                  setMinutes(setHours(startOfDay(date), parsedTime.hours), parsedTime.minutes)
+                );
+              } else {
+                field.onChange(startOfDay(date));
+              }
             }}
           />
           <Separator />
