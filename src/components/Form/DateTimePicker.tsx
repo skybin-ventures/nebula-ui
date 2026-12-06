@@ -53,8 +53,8 @@ export interface DateTimePickerProps<
   fullWidth?: boolean;
   placeholder?: string;
   disabled?: boolean;
-  /** Predicate to disable specific dates. Return true to disable a date. */
-  disabledDate?: (date: Date) => boolean;
+  /** Predicate or array of dates to disable. Disabled dates are unselectable. */
+  disabledDate?: ((date: Date) => boolean) | Date[];
   /** Default time string (e.g. "09:30", "14:00") applied when a date is picked without time. */
   defaultTime?: string;
   className?: string;

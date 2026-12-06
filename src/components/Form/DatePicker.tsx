@@ -63,8 +63,8 @@ export interface DatePickerProps<
   fullWidth?: boolean;
   placeholder?: string;
   disabled?: boolean;
-  /** Predicate to disable specific dates. Return true to disable a date. */
-  disabledDate?: (date: Date) => boolean;
+  /** Predicate or array of dates to disable. Disabled dates are unselectable. */
+  disabledDate?: ((date: Date) => boolean) | Date[];
   className?: string;
   id?: string;
   control?: FormControl<TFieldValues>;
